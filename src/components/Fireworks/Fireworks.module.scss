@@ -1,0 +1,75 @@
+// Copied verbatim from packages/ui/src/Animations/Fireworks.module.scss
+// (PKB-13479 parity work) — not the component under prototype, so no changes
+// made here, EXCEPT: the source's `@use "@picklebet/design-tokens/styles/base";`
+// is dropped — grepping the source file confirms it's dead (no `base.` usage
+// anywhere in it), and tdui has no such package for Sass to resolve it against.
+
+// custom colors - more neon than the regular colours we have
+$pink: #ff2d95;
+$purple: #7b2cff;
+$blue: #00c2ff;
+$yellow: #ffd400;
+$orange: #ff4d00;
+$red: #ff2a2a;
+
+@function getBoxShadow(
+  $color,
+  $x: 0,
+  $y: 0,
+  $blur: 6px,
+  $spread: 1px,
+) {
+  @return $x $y $blur $spread $color;
+}
+
+.absoluteContainer {
+  position: absolute;
+  transform-origin: 50% 50%;
+}
+
+.ray {
+  display: block;
+  width: 10px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 999px;
+  transform-origin: 0 50%;
+  box-shadow: getBoxShadow(var(--white));
+
+  &.pink {
+    box-shadow: getBoxShadow($pink);
+  }
+  &.purple {
+    box-shadow: getBoxShadow($purple);
+  }
+  &.blue {
+    box-shadow: getBoxShadow($blue);
+  }
+  &.yellow {
+    box-shadow: getBoxShadow($yellow);
+  }
+  &.orange {
+    box-shadow: getBoxShadow($orange);
+  }
+  &.red {
+    box-shadow: getBoxShadow($red);
+  }
+}
+
+
+.fireworksContainer {
+  position: relative;
+  display: inline-block
+}
+
+.fireworks {
+  position: absolute;
+  inset: -100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.childrenContainer {
+  position: relative;
+  z-index: 1;
+}

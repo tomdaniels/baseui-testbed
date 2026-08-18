@@ -1,0 +1,201 @@
+// Two independent axes, handed off through custom properties so
+// structural (.variant-*) rules never hardcode a colour, and colour
+// (.color-*) rules never touch layout/shape. Any combination just works.
+
+.button {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+  }
+}
+
+// --- variant: structural shape only, consumes --pkb-button-* handed off by color ---
+
+.variantSolid {
+  background-color: var(--pkb-button-color);
+  color: var(--pkb-button-fg);
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-hover);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-pressed);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    background-color: var(--pkb-button-color-bg);
+    color: var(--color-text-disabled);
+  }
+}
+
+.variantOutlined {
+  background-color: transparent;
+  border: 1px solid var(--pkb-button-color);
+  color: var(--pkb-button-color);
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-bg);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-pressed);
+    color: var(--pkb-button-fg);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-disabled);
+  }
+}
+
+.variantBlurred {
+  background-color: var(--pkb-button-color-bg);
+  color: var(--pkb-button-color);
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-bg-hover);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    background-color: transparent;
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-disabled);
+  }
+}
+
+.variantLink {
+  height: auto;
+  padding: 0;
+  background-color: transparent;
+  color: var(--pkb-button-color);
+  font-weight: 400;
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    color: var(--pkb-button-color-hover);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    color: var(--pkb-button-color-pressed);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    color: var(--color-text-disabled);
+  }
+}
+
+.variantGhost {
+  background-color: transparent;
+  color: var(--pkb-button-color);
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-bg);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-bg-hover);
+    color: var(--pkb-button-fg);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    color: var(--color-text-disabled);
+  }
+}
+
+// --- color: sets the --pkb-button-* custom properties only, no shape/layout ---
+
+.colorSuccess {
+  --pkb-button-color: var(--color-success);
+  --pkb-button-color-hover: var(--color-success-hover);
+  --pkb-button-color-pressed: var(--color-success-pressed);
+  --pkb-button-color-bg: var(--color-success-bg);
+  --pkb-button-color-bg-hover: var(--color-success-bg-hover);
+  --pkb-button-fg: var(--color-page-bg);
+}
+
+.colorNeutral {
+  --pkb-button-color: var(--color-neutral);
+  --pkb-button-color-hover: var(--color-neutral-hover);
+  --pkb-button-color-pressed: var(--color-neutral-pressed);
+  --pkb-button-color-bg: var(--color-neutral-bg);
+  --pkb-button-color-bg-hover: var(--color-neutral-bg-hover);
+  --pkb-button-fg: var(--color-page-bg);
+}
+
+.colorDanger {
+  --pkb-button-color: var(--color-danger);
+  --pkb-button-color-hover: var(--color-danger-hover);
+  --pkb-button-color-pressed: var(--color-danger-pressed);
+  --pkb-button-color-bg: var(--color-danger-bg);
+  --pkb-button-color-bg-hover: var(--color-danger-bg-hover);
+  --pkb-button-fg: var(--color-page-bg);
+}
+
+.colorWarning {
+  --pkb-button-color: var(--color-warning);
+  --pkb-button-color-hover: var(--color-warning-hover);
+  --pkb-button-color-pressed: var(--color-warning-pressed);
+  --pkb-button-color-bg: var(--color-warning-bg);
+  --pkb-button-color-bg-hover: var(--color-warning-bg-hover);
+  --pkb-button-fg: var(--color-page-bg);
+}
+
+.colorInfo {
+  --pkb-button-color: var(--color-info);
+  --pkb-button-color-hover: var(--color-info-hover);
+  --pkb-button-color-pressed: var(--color-info-pressed);
+  --pkb-button-color-bg: var(--color-info-bg);
+  --pkb-button-color-bg-hover: var(--color-info-bg-hover);
+  --pkb-button-fg: var(--color-page-bg);
+}
+
+// --- size: independent third axis ---
+
+.sizeDefault {
+  height: var(--pkb-button-height, 3.75rem);
+  font-size: var(--font-size-14);
+  padding: 0 var(--space-30);
+}
+
+.sizeMd {
+  height: var(--pkb-button-height, 3.125rem);
+  font-size: var(--font-size-14);
+  padding: 0 var(--space-30);
+}
+
+.sizeSm {
+  height: var(--pkb-button-height, 2.5rem);
+  font-size: 0.8125rem;
+  padding: 0 var(--space-20);
+}
+
+.sizeXs {
+  height: var(--pkb-button-height, 2rem);
+  font-size: var(--font-size-12);
+  padding: 0 var(--space-8);
+}
+
+.sizeXxs {
+  height: var(--pkb-button-height, 1.5rem);
+  font-size: var(--font-size-10);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0 var(--space-10);
+}

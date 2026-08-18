@@ -1,0 +1,27 @@
+// Copied verbatim from packages/ui/src/ShinyText/ShinyText.module.scss (PKB-13479
+// parity work) — not the component under prototype, so no changes made here.
+
+.shinyTextWrapper {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.shinyTextOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: linear-gradient(120deg, transparent 45%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  //framer motion cant deal with shorthand ^ dont put it in the background style above
+  background-position-x: 200%;
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

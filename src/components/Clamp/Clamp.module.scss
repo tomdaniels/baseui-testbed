@@ -1,0 +1,160 @@
+// PROTOTYPE (PKB-13479). Shape/prominence values reverse-engineered from
+// packages/ui/src/Clamp/Clamp.module.scss (height, radii, padding) and the
+// real Figma spec (Prominence: prominent/subtle/low) — not the production
+// CSS itself, since production only has one flat variant per colour with
+// no Prominence axis at all. Figma's dark/light outliers turned out to
+// need no separate mechanism — color="neutral" at prominence="low"/
+// "prominent" already produces them (see Clamp.tsx).
+//
+// Independent custom-property namespace (--pkb-clamp-*), deliberately not
+// shared with Button.module.scss's --pkb-button-* — that sharing is exactly
+// the sync-burden problem this design avoids. Same underlying design tokens
+// (--color-success etc.), separate contract.
+
+.clamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  overflow: hidden;
+
+  border: none;
+  cursor: default;
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Pointer only when a real activation handler is present — derived from
+// `data-interactive` (set in Clamp.tsx from `Boolean(onClick)`), not from the
+// rendered tag. Base UI's nativeButton={false} only swaps the tag; it does not
+// strip keyboard/focus button semantics, so tag alone can't signal this.
+//
+// :not(:disabled):not([data-disabled]) guard is required, not decorative: this
+// selector and the disabled one above have equal specificity, so without the
+// guard source order alone decides — and this rule comes later, so it was
+// silently winning over `cursor: not-allowed` on a disabled+interactive Clamp.
+.clamp[data-interactive]:not(:disabled):not([data-disabled]) {
+  cursor: pointer;
+}
+
+// --- shape: Clamp's own two shapes, independent of colour/prominence/tone ---
+
+.shapeDefault {
+  border-radius: 0.875rem 0.1875rem 0.1875rem 0.875rem;
+  padding: 0.375rem 0.4375rem 0.375rem 0.625rem;
+}
+
+.shapeRound {
+  border-radius: 0.875rem;
+  padding: 0.4375rem 0.5625rem;
+}
+
+// --- prominence: fill treatment, consumes --pkb-clamp-* like colour does for Button.
+// Independently authored hover/active — not shared with Button's :hover/:active,
+// same conclusion as the colour classes below: every component plugs into
+// tokens.css directly, no component-to-component file dependency. ---
+
+.prominenceProminent {
+  background-color: var(--pkb-clamp-color);
+  color: var(--pkb-clamp-fg);
+
+  &[data-interactive]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-clamp-color-hover);
+  }
+
+  &[data-interactive]:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-clamp-color-pressed);
+  }
+}
+
+.prominenceSubtle {
+  background-color: var(--pkb-clamp-color-bg);
+  color: var(--pkb-clamp-color);
+
+  &[data-interactive]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-clamp-color-bg-hover);
+  }
+
+  &[data-interactive]:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-clamp-color-pressed);
+    color: var(--pkb-clamp-fg);
+  }
+}
+
+.prominenceLow {
+  background-color: var(--color-bg-subtle);
+  color: var(--pkb-clamp-color);
+
+  &[data-interactive]:hover:not(:disabled):not([data-disabled]) {
+    color: var(--pkb-clamp-color-hover);
+  }
+
+  &[data-interactive]:active:not(:disabled):not([data-disabled]) {
+    color: var(--pkb-clamp-color-pressed);
+  }
+}
+
+// --- colour: sets --pkb-clamp-* custom properties only, no shape/layout.
+// Points straight at tokens.css's semantic hover/pressed steps — the same
+// source Button's own colour classes use, not Button's file. ---
+
+.colorSuccess {
+  --pkb-clamp-color: var(--color-success);
+  --pkb-clamp-color-hover: var(--color-success-hover);
+  --pkb-clamp-color-pressed: var(--color-success-pressed);
+  --pkb-clamp-color-bg: var(--color-success-bg);
+  --pkb-clamp-color-bg-hover: var(--color-success-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
+
+.colorNeutral {
+  --pkb-clamp-color: var(--color-neutral);
+  --pkb-clamp-color-hover: var(--color-neutral-hover);
+  --pkb-clamp-color-pressed: var(--color-neutral-pressed);
+  --pkb-clamp-color-bg: var(--color-neutral-bg);
+  --pkb-clamp-color-bg-hover: var(--color-neutral-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
+
+.colorDanger {
+  --pkb-clamp-color: var(--color-danger);
+  --pkb-clamp-color-hover: var(--color-danger-hover);
+  --pkb-clamp-color-pressed: var(--color-danger-pressed);
+  --pkb-clamp-color-bg: var(--color-danger-bg);
+  --pkb-clamp-color-bg-hover: var(--color-danger-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
+
+.colorWarning {
+  --pkb-clamp-color: var(--color-warning);
+  --pkb-clamp-color-hover: var(--color-warning-hover);
+  --pkb-clamp-color-pressed: var(--color-warning-pressed);
+  --pkb-clamp-color-bg: var(--color-warning-bg);
+  --pkb-clamp-color-bg-hover: var(--color-warning-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
+
+.colorInfo {
+  --pkb-clamp-color: var(--color-info);
+  --pkb-clamp-color-hover: var(--color-info-hover);
+  --pkb-clamp-color-pressed: var(--color-info-pressed);
+  --pkb-clamp-color-bg: var(--color-info-bg);
+  --pkb-clamp-color-bg-hover: var(--color-info-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
+
+.colorGold {
+  --pkb-clamp-color: var(--color-gold);
+  --pkb-clamp-color-hover: var(--color-gold-hover);
+  --pkb-clamp-color-pressed: var(--color-gold-pressed);
+  --pkb-clamp-color-bg: var(--color-gold-bg);
+  --pkb-clamp-color-bg-hover: var(--color-gold-bg-hover);
+  --pkb-clamp-fg: var(--color-page-bg);
+}
