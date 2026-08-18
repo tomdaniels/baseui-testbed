@@ -5,7 +5,14 @@ import { Button } from "./components/Button/Button";
 import { Clamp } from "./components/Clamp/Clamp";
 
 const colors = ["success", "neutral", "danger", "warning", "info"] as const;
-const variants = ["solid", "outlined", "blurred", "link", "ghost"] as const;
+const variants = [
+  "solid",
+  "outlined",
+  "blurred",
+  "link",
+  "ghost",
+  "inverse",
+] as const;
 const sizes = ["default", "md", "sm", "xs", "xxs"] as const;
 
 const clampColors = [
@@ -27,7 +34,10 @@ const ButtonDemo = () => {
     <>
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>color × variant</h2>
-        <div className={styles.grid}>
+        <div
+          className={styles.grid}
+          style={{ "--grid-cols": variants.length } as React.CSSProperties}
+        >
           <span title="empty span for grid alignment" />
           {variants.map((variant) => (
             <span key={variant} className={styles.rowLabel}>

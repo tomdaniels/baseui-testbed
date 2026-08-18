@@ -11,6 +11,11 @@
   border: none;
   border-radius: var(--radius-pill);
   font-weight: 700;
+  transition: all 0.1s ease-in-out;
+
+  &:active:not(:disabled):not([data-disabled]) {
+    transform: translateY(1px);
+  }
 
   &:disabled,
   &[data-disabled] {
@@ -96,6 +101,26 @@
 
   &:disabled,
   &[data-disabled] {
+    color: var(--color-text-disabled);
+  }
+}
+
+.variantInverse {
+  background-color: var(--color-page-bg);
+  color: var(--pkb-button-color);
+
+  &:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-bg);
+  }
+
+  &:active:not(:disabled):not([data-disabled]) {
+    background-color: var(--pkb-button-color-pressed);
+    color: var(--pkb-button-fg);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    background-color: var(--color-page-bg);
     color: var(--color-text-disabled);
   }
 }

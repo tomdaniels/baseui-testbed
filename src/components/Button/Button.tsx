@@ -21,6 +21,7 @@ export const buttonVariants = cva(styles.button, {
       blurred: styles.variantBlurred,
       link: styles.variantLink,
       ghost: styles.variantGhost,
+      inverse: styles.variantInverse,
     },
     size: {
       default: styles.sizeDefault,

@@ -6,7 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 // ~15 lines of cva wiring are duplicated, because production's own
 // `import * as styles from "./Pacman.module.scss"` only type-checks
 // under their project's vite-modules typing convention, not ours.
-import styles from "../../../../../w/skrilla/packages/ui/src/Pacman/Pacman.module.scss";
+import styles from "../../../../../Dev/skrilla/packages/ui/src/Pacman/Pacman.module.scss";
 
 const pacmanVariants = cva(styles.pacman, {
   variants: {
